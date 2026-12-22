@@ -1,6 +1,13 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["local>setchy/renovate-config", "schedule:weekly"],
+  "packageRules": [
+    {
+      "description": "Hold protobuf-java at Spring Boot's managed version so the sample app's runtime stays compatible with the generated protobuf classes. Remove this rule once Spring Boot's BOM manages a newer protobuf-java.",
+      "matchPackageNames": ["com.google.protobuf:protobuf-java"],
+      "allowedVersions": "<=4.36.2"
+    }
+  ],
   "customManagers": [
     {
       "description": "Keep README.md versions in-sync",

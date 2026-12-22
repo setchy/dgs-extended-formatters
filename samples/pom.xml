@@ -35,25 +35,6 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
-
-            <!--
-                TEMPORARY OVERRIDE - must be kept in sync with dgs-extended-formatters/pom.xml's
-                protobuf-java.version; revisit whenever that property changes.
-                Explicit override: Spring Boot 4.2.1's BOM pins protobuf-java to 4.36.2, but
-                dgs-extended-formatters generates OpaqueResourceIDProto with protobuf-java gencode
-                4.37.1 (see dgs-extended-formatters/pom.xml's protobuf-java.version). Loading that
-                generated class with an older runtime throws
-                ProtobufRuntimeVersionException ("Runtime version cannot be older than the linked
-                gencode version"). Spring Boot's directly-inherited BOM pin wins over a version
-                that needs to match our own generated code.
-                TODO: bump this whenever dgs-extended-formatters/pom.xml's protobuf-java.version changes,
-                and re-check whether it's still needed if Spring Boot's own pin ever catches up.
-            -->
-            <dependency>
-                <groupId>com.google.protobuf</groupId>
-                <artifactId>protobuf-java</artifactId>
-                <version>4.37.1</version>
-            </dependency>
         </dependencies>
     </dependencyManagement>
 
