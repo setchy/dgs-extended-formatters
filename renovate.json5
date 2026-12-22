@@ -1,13 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["local>setchy/renovate-config", "schedule:weekly"],
-  "packageRules": [
-    {
-      "description": "Don't auto-open protobuf-java bumps: the library must stay aligned with Spring Boot's managed protobuf-java version so the sample app runtime remains compatible with the generated protobuf classes. Approve the update once Spring Boot's BOM catches up.",
-      "matchPackageNames": ["com.google.protobuf:protobuf-java"],
-      "dependencyDashboardApproval": true
-    }
-  ],
   "customManagers": [
     {
       "description": "Keep README.md versions in-sync",
