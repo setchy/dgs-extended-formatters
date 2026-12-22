@@ -3,9 +3,9 @@
   "extends": ["local>setchy/renovate-config", "schedule:weekly"],
   "packageRules": [
     {
-      "description": "Hold protobuf-java at Spring Boot's managed version so the sample app's runtime stays compatible with the generated protobuf classes. Remove this rule once Spring Boot's BOM manages a newer protobuf-java.",
+      "description": "Don't auto-open protobuf-java bumps: the library must stay aligned with Spring Boot's managed protobuf-java version so the sample app runtime remains compatible with the generated protobuf classes. Approve the update once Spring Boot's BOM catches up.",
       "matchPackageNames": ["com.google.protobuf:protobuf-java"],
-      "allowedVersions": "<=4.36.2"
+      "dependencyDashboardApproval": true
     }
   ],
   "customManagers": [
